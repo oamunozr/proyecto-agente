@@ -21,9 +21,15 @@ def main() -> None:
     if response.usage is not None:
         print(f"Tokens de entrada: {response.usage.prompt_tokens}")
         print(f"Tokens de salida: {response.usage.completion_tokens}")
+        costo = (
+            response.usage.prompt_tokens * 0.10
+            + response.usage.completion_tokens * 0.50
+        ) / 1_000_000
+        print(f"Costo estimado con tarifas de gpt-6-luna: US$ {costo:.8f}")
     else:
         print("Tokens de entrada: no disponibles")
         print("Tokens de salida: no disponibles")
+        print("Costo estimado: no disponible")
 
 
 if __name__ == "__main__":
