@@ -49,18 +49,22 @@ Las consultas de pedidos y reclamos solo muestran información cuando el correo 
 
 ## 6. Documentos de conocimiento
 
-Documentos sintéticos, cada uno con un título `#` y secciones `##`:
+Documentos sintéticos en `docs/politicas/`, cada uno con un título `#` y secciones `##`:
 
 - `envios.md`: política de envíos.
 - `devoluciones.md`: política de devoluciones.
-- `garantia.md`: política de garantía.
+- `garatia.md`: política de garantía.
 - `pagos.md`: medios y condiciones de pago.
+
+`agente/conocimiento.py` divide los documentos por sección e indexa los fragmentos en Chroma para recuperarlos con su fuente. Tras modificar los documentos, reconstruir el índice desde la raíz con `uv run python -m scripts.indexar`.
 
 ## 7. Equipo
 
-- **Recepcion:** saluda y deriva las consultas.
-- **Pedidos:** atiende productos, stock, pedidos y reclamos.
-- **Politicas:** atiende envíos, devoluciones, garantía y pagos mediante recuperación de información de los documentos (RAG).
+- **Recepcion:** saluda y deriva las consultas al especialista correspondiente mediante handoffs.
+- **Pedidos:** atiende consultas de productos, precios, stock, pedidos y reclamos con las herramientas de consulta.
+- **Politicas:** atiende envíos, devoluciones, garantía y pagos mediante RAG; cita la fuente y ofrece derivar a un asesor si falta información.
+
+Los nombres de los agentes se escriben sin tildes. El registro de reclamos y su aprobación humana siguen pendientes de implementación.
 
 ## 8. Acción que escribe y regla de negocio
 
