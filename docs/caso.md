@@ -27,15 +27,19 @@ Los identificadores de estas preguntas son ejemplos sintéticos.
 
 ## 4. Datos
 
+La base SQLite de negocio es `data/negocio.db`; `scripts/crear_db.py` la inicializa con datos sintéticos.
+
 | Tabla | Columnas | Filas de ejemplo |
 |---|---|---|
 | `productos` | `id`, `nombre`, `categoria`, `precio`, `stock` | 8 productos sintéticos, incluidos 2 agotados. |
 | `pedidos` | `id`, `email`, `producto_id`, `cantidad`, `estado`, `fecha_compra`, `entrega_estimada` | 5 pedidos de 3 clientes inventados. |
-| `reclamos` | `id`, `pedido_id`, `motivo`, `creado` | Vacía al inicio; la API registra los reclamos. |
+| `reclamos` | `id`, `pedido_id`, `motivo`, `creado` | 2 reclamos sintéticos iniciales. |
 
 Los correos y precios de las filas de ejemplo serán inventados.
 
 ## 5. Herramientas de lectura y verificación de identidad
+
+El agente principal tiene implementadas estas herramientas del SDK, que consultan `agente/datos.py`:
 
 - `buscar_producto(texto)`: busca por nombre o categoría y devuelve precio y stock.
 - `consultar_pedido(pedido_id, email)`: consulta el estado de un pedido.

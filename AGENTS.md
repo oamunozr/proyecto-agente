@@ -12,6 +12,15 @@ Lee docs/caso.md antes de cualquier tarea
 - Usa `uv` para gestionar dependencias y entornos. Usa `uv add` para agregar dependencias. Nunca uses `pip`.
 - Ejecuta los comandos de Python con `uv run`. Ejecuta los scripts como módulos desde la raíz con `uv run python -m scripts.<nombre>`.
 - Centraliza la configuración del LLM en `agente/config.py`. La aplicación carga las variables desde `.env`.
+- Ejecuta las pruebas con `uv run pytest -q`; deben pasar antes de terminar una tarea.
+
+## Datos y estructura
+
+- La base de negocio es `data/negocio.db` y contiene datos sintéticos.
+- `agente/datos.py`: acceso SQL a los datos, sin IA.
+- `agente/herramientas.py`: herramientas de consulta del OpenAI Agents SDK.
+- `agente/agentes.py`: instrucciones y función `crear_agente_principal`.
+- `chat.py`: chat de terminal con memoria de conversación SQLite.
 
 ## Reglas
 
@@ -21,4 +30,5 @@ Lee docs/caso.md antes de cualquier tarea
 - Escribe funciones cortas, con una sola responsabilidad.
 - Si un cambio toca más de un archivo, explica el plan e indica qué archivos cambiarías. Espera la aprobación del usuario antes de editar.
 - Ejecuta las comprobaciones pertinentes e indica cómo probar cada cambio. Nunca elimines pruebas para que pasen.
+- Nunca cambies una prueba para que pase.
 - Todos los datos del proyecto son sintéticos. Usa datos ficticios en ejemplos, pruebas y registros de prueba.
